@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mes favoris — CampusConnect</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <script src="assets/js/app.js"></script>
+  <script>requireAuth();</script>
+
+  <header class="navbar-main">
+    <a href="index.html" class="brand-logo">
+      <div class="brand-badge">CC</div>
+      <span class="brand-title">CampusConnect</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="index.html" class="nav-link">Accueil</a>
+      <a href="offres.html" class="nav-link">Offres disponibles</a>
+      <a href="favoris.html" class="nav-link active">Mes favoris</a>
+    </nav>
+
+    <div class="nav-actions" id="header-auth-actions">
+      <a href="profil.html" class="btn btn-navy-secondary btn-sm">Mon profil</a>
+      <button type="button" class="btn btn-danger btn-sm" onclick="logoutUser()">Déconnexion</button>
+    </div>
+  </header>
+
+  <main class="page-shell-top">
+    <header class="page-header">
+      <h1 class="page-title">Mes favoris</h1>
+      <p class="page-subtitle" id="fav-page-subtitle">5 offres sauvegardées dans votre liste de favoris</p>
+    </header>
+
+    <section class="search-filter-bar">
+      <button type="button" id="fav-tab-all" class="filter-tab-btn active" onclick="setFavoriteTabFilter('', this)">Tout (5)</button>
+      <button type="button" id="fav-tab-alt" class="filter-tab-btn" onclick="setFavoriteTabFilter('Alternance', this)">Alternances (3)</button>
+      <button type="button" id="fav-tab-stage" class="filter-tab-btn" onclick="setFavoriteTabFilter('Stage', this)">Stages (2)</button>
+
+      <div class="input-box" style="flex: 2;">
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </span>
+        <input type="text" id="fav-search-input" placeholder="Rechercher dans mes favoris..." />
+      </div>
+
+      <div class="input-box select-box" style="flex: 1;">
+        <select aria-label="Trier mes favoris">
+          <option value="recent">Trier : Récents</option>
+          <option value="company">Trier : Entreprise (A-Z)</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="offers-grid">
+      <article class="offer-card">
+        <div class="offer-card-cover">
+          <span class="offer-card-type-badge">Alternance</span>
+          <button type="button" class="offer-card-fav-btn active">
+            <span class="heart-icon"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+            <span class="like-count">42</span>
+          </button>
+          <div class="offer-card-logo">
+            <img src="https://www.google.com/s2/favicons?domain=decathlon.fr&sz=128" alt="Decathlon" />
+          </div>
+        </div>
+        <h3 class="offer-card-company">Decathlon</h3>
+        <p class="offer-card-role">Développeur Web</p>
+        <p class="offer-card-city">Liévin, 59</p>
+        <a href="detail-offre.html" class="btn btn-primary offer-card-action">En savoir plus</a>
+      </article>
+
+      <article class="offer-card">
+        <div class="offer-card-cover">
+          <span class="offer-card-type-badge">Stage</span>
+          <button type="button" class="offer-card-fav-btn active">
+            <span class="heart-icon"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+            <span class="like-count">38</span>
+          </button>
+          <div class="offer-card-logo">
+            <img src="https://www.google.com/s2/favicons?domain=ovhcloud.com&sz=128" alt="OVHcloud" />
+          </div>
+        </div>
+        <h3 class="offer-card-company">OVHcloud</h3>
+        <p class="offer-card-role">Ingénieur Cloud</p>
+        <p class="offer-card-city">Roubaix, 59</p>
+        <a href="detail-offre.html" class="btn btn-primary offer-card-action">En savoir plus</a>
+      </article>
+
+      <article class="offer-card">
+        <div class="offer-card-cover">
+          <span class="offer-card-type-badge">Alternance</span>
+          <button type="button" class="offer-card-fav-btn active">
+            <span class="heart-icon"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+            <span class="like-count">29</span>
+          </button>
+          <div class="offer-card-logo">
+            <img src="https://www.google.com/s2/favicons?domain=auchan.fr&sz=128" alt="Auchan Retail" />
+          </div>
+        </div>
+        <h3 class="offer-card-company">Auchan Retail</h3>
+        <p class="offer-card-role">Chef de projet Data</p>
+        <p class="offer-card-city">Villeneuve-d'Ascq, 59</p>
+        <a href="detail-offre.html" class="btn btn-primary offer-card-action">En savoir plus</a>
+      </article>
+
+      <article class="offer-card">
+        <div class="offer-card-cover">
+          <span class="offer-card-type-badge">Stage</span>
+          <button type="button" class="offer-card-fav-btn active">
+            <span class="heart-icon"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+            <span class="like-count">24</span>
+          </button>
+          <div class="offer-card-logo">
+            <img src="https://www.google.com/s2/favicons?domain=leroymerlin.fr&sz=128" alt="Leroy Merlin" />
+          </div>
+        </div>
+        <h3 class="offer-card-company">Leroy Merlin</h3>
+        <p class="offer-card-role">UX/UI Designer</p>
+        <p class="offer-card-city">Lezennes, 59</p>
+        <a href="detail-offre.html" class="btn btn-primary offer-card-action">En savoir plus</a>
+      </article>
+
+      <article class="offer-card">
+        <div class="offer-card-cover">
+          <span class="offer-card-type-badge">Alternance</span>
+          <button type="button" class="offer-card-fav-btn active">
+            <span class="heart-icon"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+            <span class="like-count">19</span>
+          </button>
+          <div class="offer-card-logo">
+            <img src="https://www.google.com/s2/favicons?domain=kiabi.com&sz=128" alt="Kiabi" />
+          </div>
+        </div>
+        <h3 class="offer-card-company">Kiabi</h3>
+        <p class="offer-card-role">Chargé Marketing</p>
+        <p class="offer-card-city">Hem, 59</p>
+        <a href="detail-offre.html" class="btn btn-primary offer-card-action">En savoir plus</a>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

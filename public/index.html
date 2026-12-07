@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CampusConnect — Trouvez votre stage ou alternance</title>
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body>
+
+    <header class="navbar-main">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-badge">CC</div>
+        <span class="brand-title">CampusConnect</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link active">Accueil</a>
+        <a href="offres.html" class="nav-link">Offres disponibles</a>
+        <a href="favoris.html" class="nav-link">Mes favoris</a>
+      </nav>
+
+      <div class="nav-actions" id="header-auth-actions">
+        <a href="connexion.html" class="btn btn-navy-secondary">Connexion</a>
+        <a href="inscription.html" class="btn btn-primary">S'inscrire</a>
+      </div>
+    </header>
+
+    <main class="landing-shell">
+
+      <section class="landing-hero-banner">
+        <div class="landing-hero-top">
+          <div class="login-hero-badge" style="align-self: center; margin-bottom: 2px">
+            <span>●</span>
+            <span>Plateforme Stages &amp; Alternances</span>
+          </div>
+          <h1 class="landing-hero-title">Trouvez votre stage ou alternance</h1>
+          <p class="landing-hero-subtitle">La plateforme n°1 de liaison directe entre les étudiants et les recruteurs de votre région</p>
+        </div>
+
+        <form class="search-filter-bar" action="offres.html" method="GET">
+          <div class="input-box" style="flex: 1.6">
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+            </span>
+            <input type="text" name="q" placeholder="Poste, mot-clé, compétence..." />
+          </div>
+
+          <div class="city-radius-group" style="flex: 1.8">
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+            </span>
+            <input type="text" id="filter-city-input" name="ville" class="city-input" placeholder="Ville (ex: Liévin, 59)" />
+            <div class="radius-divider"></div>
+            <div class="radius-slider-wrap">
+              <input type="range" id="filter-radius-range" name="rayon" min="0" max="100" step="5" value="30" aria-label="Rayon en kilomètres" />
+              <span class="radius-badge" id="filter-radius-badge">+30 km</span>
+            </div>
+          </div>
+
+          <div class="input-box select-box" style="flex: 1">
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                <path d="M6 12v5c3 3 9 3 12 0v-5" />
+              </svg>
+            </span>
+            <select name="contrat" aria-label="Type de contrat">
+              <option value="">Contrat : Tout</option>
+              <option value="Alternance">Alternance</option>
+              <option value="Stage">Stage</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg">Rechercher</button>
+        </form>
+      </section>
+
+      <section class="spaces-grid">
+        <div class="space-card">
+          <div class="space-card-left">
+            <div class="space-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                <path d="M6 12v5c3 3 9 3 12 0v-5" />
+              </svg>
+            </div>
+            <div class="space-card-body">
+              <div class="space-card-header">
+                <h2 class="space-card-title">Vous êtes étudiant ?</h2>
+                <span class="pill-badge pill-blue">6 661 offres</span>
+              </div>
+              <p class="space-card-desc">Explorez les offres vérifiées autour de votre ville et candidatez avec votre CV &amp; LM.</p>
+            </div>
+          </div>
+          <a href="offres.html" class="btn btn-primary"> Explorer → </a>
+        </div>
+
+        <div class="space-card">
+          <div class="space-card-left">
+            <div class="space-card-icon emerald">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+              </svg>
+            </div>
+            <div class="space-card-body">
+              <div class="space-card-header">
+                <h2 class="space-card-title">Vous êtes recruteur ?</h2>
+                <span class="pill-badge pill-emerald">Accès Entreprise</span>
+              </div>
+              <p class="space-card-desc">Publiez vos annonces de stage et d'alternance en 2 minutes auprès des étudiants.</p>
+            </div>
+          </div>
+          <a href="recruteur-offres.html" class="btn btn-emerald"> Publier → </a>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-header-row">
+          <h2 class="section-title">Offres tendances</h2>
+          <a href="offres.html" class="section-link">Voir les 6 661 offres disponibles →</a>
+        </div>
+
+        <div class="offers-grid">
+          <article class="offer-card">
+            <div class="offer-card-cover">
+              <span class="offer-card-type-badge">Alternance</span>
+              <button type="button" class="offer-card-fav-btn">
+                <span class="heart-icon"
+                  ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" /></svg>
+                </span>
+                <span class="like-count">42</span>
+              </button>
+              <div class="offer-card-logo">
+                <img src="https://www.google.com/s2/favicons?domain=decathlon.fr&sz=128" alt="Decathlon" />
+              </div>
+            </div>
+            <h3 class="offer-card-company">Decathlon</h3>
+            <p class="offer-card-role">Développeur Web</p>
+            <p class="offer-card-city">Liévin, 59</p>
+            <a href="detail-offre.html" class="btn btn-primary offer-card-action">En savoir plus</a>
+          </article>
+
+          <article class="offer-card">
+            <div class="offer-card-cover">
+              <span class="offer-card-type-badge">Stage</span>
+              <button type="button" class="offer-card-fav-btn">
+                <span class="heart-icon"
+                  ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" /></svg>
+                </span>
+                <span class="like-count">38</span>
+              </button>
+              <div class="offer-card-logo">
+                <img src="https://www.google.com/s2/favicons?domain=ovhcloud.com&sz=128" alt="OVHcloud" />
+              </div>
+            </div>
+            <h3 class="offer-card-company">OVHcloud</h3>
+            <p class="offer-card-role">Ingénieur Cloud</p>
+            <p class="offer-card-city">Roubaix, 59</p>
+            <a href="detail-offre.html" class="btn btn-primary offer-card-action">En savoir plus</a>
+          </article>
+
+          <article class="offer-card">
+            <div class="offer-card-cover">
+              <span class="offer-card-type-badge">Alternance</span>
+              <button type="button" class="offer-card-fav-btn">
+                <span class="heart-icon"
+                  ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" /></svg>
+                </span>
+                <span class="like-count">29</span>
+              </button>
+              <div class="offer-card-logo">
+                <img src="https://www.google.com/s2/favicons?domain=auchan.fr&sz=128" alt="Auchan Retail" />
+              </div>
+            </div>
+            <h3 class="offer-card-company">Auchan Retail</h3>
+            <p class="offer-card-role">Chef de projet Data</p>
+            <p class="offer-card-city">Villeneuve-d'Ascq, 59</p>
+            <a href="detail-offre.html" class="btn btn-primary offer-card-action">En savoir plus</a>
+          </article>
+
+          <article class="offer-card">
+            <div class="offer-card-cover">
+              <span class="offer-card-type-badge">Stage</span>
+              <button type="button" class="offer-card-fav-btn">
+                <span class="heart-icon"
+                  ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" /></svg>
+                </span>
+                <span class="like-count">24</span>
+              </button>
+              <div class="offer-card-logo">
+                <img src="https://www.google.com/s2/favicons?domain=leroymerlin.fr&sz=128" alt="Leroy Merlin" />
+              </div>
+            </div>
+            <h3 class="offer-card-company">Leroy Merlin</h3>
+            <p class="offer-card-role">UX/UI Designer</p>
+            <p class="offer-card-city">Lezennes, 59</p>
+            <a href="detail-offre.html" class="btn btn-primary offer-card-action">En savoir plus</a>
+          </article>
+
+          <article class="offer-card">
+            <div class="offer-card-cover">
+              <span class="offer-card-type-badge">Alternance</span>
+              <button type="button" class="offer-card-fav-btn">
+                <span class="heart-icon"
+                  ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" /></svg>
+                </span>
+                <span class="like-count">19</span>
+              </button>
+              <div class="offer-card-logo">
+                <img src="https://www.google.com/s2/favicons?domain=kiabi.com&sz=128" alt="Kiabi" />
+              </div>
+            </div>
+            <h3 class="offer-card-company">Kiabi</h3>
+            <p class="offer-card-role">Chargé Marketing</p>
+            <p class="offer-card-city">Hem, 59</p>
+            <a href="detail-offre.html" class="btn btn-primary offer-card-action">En savoir plus</a>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script src="assets/js/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Détail de l'annonce — CampusConnect</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <script src="assets/js/app.js"></script>
+  <script>requireAuth();</script>
+
+  <header class="navbar-main">
+    <a href="index.html" class="brand-logo">
+      <div class="brand-badge">CC</div>
+      <span class="brand-title">CampusConnect</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="index.html" class="nav-link">Accueil</a>
+      <a href="offres.html" class="nav-link active">Offres disponibles</a>
+      <a href="favoris.html" class="nav-link">Mes favoris</a>
+    </nav>
+
+    <div class="nav-actions" id="header-auth-actions">
+      <a href="profil.html" class="btn btn-navy-secondary btn-sm">Mon profil</a>
+      <button type="button" class="btn btn-danger btn-sm" onclick="logoutUser()">Déconnexion</button>
+    </div>
+  </header>
+
+  <main class="page-shell-top">
+    <div class="detail-top-bar">
+      <a href="offres.html" class="btn btn-outline">
+        ← Retour aux offres
+      </a>
+      <h1 class="page-title" style="font-size: 30px;">Détail de l'annonce</h1>
+      <div style="width: 170px;"></div>
+    </div>
+
+    <section class="detail-container">
+      <div class="detail-header">
+        <div class="detail-logo-box">
+          <img src="https://www.google.com/s2/favicons?domain=decathlon.fr&sz=128" alt="Decathlon" />
+        </div>
+
+        <div class="detail-title-col">
+          <h2 class="detail-job-title">Développeur Web Fullstack (H/F)</h2>
+          <p class="detail-company-meta" style="display: flex; align-items: center; gap: 5px;">
+            <span>Decathlon —</span>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--ui-primary-blue); flex-shrink: 0;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Liévin, 59 • Publiée il y a 2 jours</span>
+          </p>
+          <div class="detail-tags">
+            <span class="detail-tag primary-tag">Alternance</span>
+            <span class="detail-tag">12 à 24 mois</span>
+            <span class="detail-tag">Bac +3 / Bac +5</span>
+            <span class="detail-tag">Télétravail partiel</span>
+          </div>
+        </div>
+
+        <div class="detail-cta-col">
+          <button
+            type="button"
+            class="btn btn-primary btn-lg"
+            style="width: 100%;"
+            onclick="document.getElementById('apply-modal').classList.add('open')"
+          >
+            Postuler à l'offre
+          </button>
+          <button
+            type="button"
+            class="btn btn-primary-light offer-card-fav-btn active"
+            style="position: static; width: 100%; height: 42px; font-size: 14px;"
+          >
+            <span class="heart-icon"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+            <span>Favori</span>
+            <span>(<span class="like-count">42</span>)</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="detail-body-grid">
+        <div class="detail-panel">
+          <h3 class="detail-panel-title">Description du poste</h3>
+          <p class="detail-panel-text">
+            Rejoignez l'équipe digitale de Decathlon à Liévin pour participer à la conception et au développement de nos outils logistiques et e-commerce utilisés au quotidien.
+          </p>
+
+          <h3 class="detail-panel-title">Missions principales</h3>
+          <ul class="detail-bullet-list">
+            <li>• Développer de nouvelles fonctionnalités front-end et back-end</li>
+            <li>• Participer aux cérémonies agiles avec le Product Owner et l'équipe UX</li>
+            <li>• Assurer la qualité du code via des tests automatisés et des revues de code</li>
+            <li>• Contribuer à l'amélioration continue des performances de la plateforme</li>
+          </ul>
+
+          <h3 class="detail-panel-title">Profil recherché</h3>
+          <ul class="detail-bullet-list">
+            <li>• Étudiant(e) en informatique (BUT, Licence Pro, Master ou École d'ingénieur)</li>
+            <li>• Connaissances en JavaScript / TypeScript, React ou Node.js</li>
+            <li>• Esprit d'équipe, autonomie et curiosité technique</li>
+          </ul>
+        </div>
+
+        <div class="detail-panel">
+          <div>
+            <h3 class="detail-panel-title">Informations clés</h3>
+            <div class="key-info-grid">
+
+              <div class="key-info-card">
+                <div class="key-info-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                </div>
+                <div class="key-info-content">
+                  <span class="key-info-label">Contrat</span>
+                  <span class="key-info-value">Alternance</span>
+                </div>
+              </div>
+
+              <div class="key-info-card">
+                <div class="key-info-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                </div>
+                <div class="key-info-content">
+                  <span class="key-info-label">Début</span>
+                  <span class="key-info-value">Septembre 2026</span>
+                </div>
+              </div>
+
+              <div class="key-info-card">
+                <div class="key-info-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <div class="key-info-content">
+                  <span class="key-info-label">Durée</span>
+                  <span class="key-info-value">12 ou 24 mois</span>
+                </div>
+              </div>
+
+              <div class="key-info-card">
+                <div class="key-info-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                </div>
+                <div class="key-info-content">
+                  <span class="key-info-label">Rythme</span>
+                  <span class="key-info-value">3 sem. / 1 sem.</span>
+                </div>
+              </div>
+
+              <div class="key-info-card full-span">
+                <div class="key-info-icon emerald">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
+                </div>
+                <div class="key-info-content">
+                  <span class="key-info-label">Rémunération</span>
+                  <span class="key-info-value">Barème légal en vigueur + prime d'intéressement</span>
+                </div>
+              </div>
+
+              <div class="key-info-card full-span">
+                <div class="key-info-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div class="key-info-content">
+                  <span class="key-info-label">Localisation</span>
+                  <span class="key-info-value">Campus Logistique &amp; Digital — Liévin (59 / 62)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <a href="offres.html?company=Decathlon" class="btn btn-outline" style="width: 100%; margin-top: auto;">
+            Voir les offres de Decathlon →
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-overlay" id="apply-modal" onclick="if(event.target === this) this.classList.remove('open')">
+    <div class="modal-card">
+      <button type="button" class="modal-close-btn" onclick="document.getElementById('apply-modal').classList.remove('open')">✕</button>
+
+      <div>
+        <h2 style="font-size: 24px; font-weight: 800; color: var(--ui-text-dark); margin-bottom: 4px;">
+          Postuler chez Decathlon
+        </h2>
+        <p style="font-size: 14px; color: var(--ui-text-muted);">
+          Développeur Web Fullstack (H/F) — Alternance • Liévin, 59
+        </p>
+      </div>
+
+      <form onsubmit="event.preventDefault(); document.getElementById('apply-modal').classList.remove('open'); showPopupModal({ title: 'Candidature envoyée', message: 'Votre candidature (CV & Lettre de motivation) a bien été transmise au recruteur !', type: 'success' });" style="display: flex; flex-direction: column; gap: 14px;">
+        <div class="form-row-2">
+          <div class="form-field">
+            <label class="form-label" for="cand-name">Nom &amp; prénom</label>
+            <div class="input-box">
+              <input type="text" id="cand-name" value="Arthur Dupont" required />
+            </div>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="cand-email">Adresse email</label>
+            <div class="input-box">
+              <input type="email" id="cand-email" value="arthur.dupont@ecole.fr" required />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="cand-cv">Curriculum Vitae (PDF)</label>
+          <label class="file-drop-box" for="cand-cv">
+            <input type="file" id="cand-cv" accept=".pdf,.doc,.docx" style="display: none;" onchange="document.getElementById('cv-name').textContent = this.files[0] ? this.files[0].name : 'Aucun fichier choisi'" />
+            <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ui-text-muted);">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--ui-primary-blue); flex-shrink: 0;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+              <span id="cv-name">Sélectionner mon CV (PDF, max 5 Mo)</span>
+            </span>
+            <span class="btn btn-primary-light btn-sm">Parcourir</span>
+          </label>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="cand-lm">Lettre de motivation (PDF ou message)</label>
+          <label class="file-drop-box" for="cand-lm">
+            <input type="file" id="cand-lm" accept=".pdf,.doc,.docx" style="display: none;" onchange="document.getElementById('lm-name').textContent = this.files[0] ? this.files[0].name : 'Aucun fichier choisi'" />
+            <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ui-text-muted);">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--ui-primary-blue); flex-shrink: 0;"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+              <span id="lm-name">Joindre ma Lettre de Motivation</span>
+            </span>
+            <span class="btn btn-primary-light btn-sm">Parcourir</span>
+          </label>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="cand-msg">Message d'accompagnement au recruteur</label>
+          <textarea
+            id="cand-msg"
+            class="textarea-box"
+            style="height: 85px;"
+            placeholder="Bonjour, très intéressé(e) par cette opportunité d'alternance..."
+          ></textarea>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 6px;">
+          <button type="button" class="btn btn-outline" onclick="document.getElementById('apply-modal').classList.remove('open')">
+            Annuler
+          </button>
+          <button type="submit" class="btn btn-primary btn-lg">
+            Envoyer mon CV &amp; LM
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    async function loadOfferDetail() {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get("id");
+      if (!id) return;
+
+      try {
+        const res = await fetch(`/api/offres/${encodeURIComponent(id)}`);
+        if (!res.ok) {
+          showPopupModal({
+            title: "Offre introuvable",
+            message: "Cette offre n'existe plus ou a été supprimée.",
+            type: "error",
+            buttonText: "Retour aux offres",
+            onConfirm: () => {
+              window.location.href = "offres.html";
+            }
+          });
+          return;
+        }
+        var offre = await res.json();
+      } catch (err) {
+        showPopupModal({
+          title: "Erreur réseau",
+          message: "Impossible de charger les détails de cette offre.",
+          type: "error"
+        });
+        return;
+      }
+      let domain = offre.website || "";
+      try {
+        if (domain.startsWith("http")) domain = new URL(domain).hostname;
+      } catch (e) {}
+
+      const logoImg = document.querySelector(".detail-logo-box img");
+      if (logoImg) {
+        logoImg.src = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=128`;
+        logoImg.alt = offre.entreprise || "";
+      }
+
+      const titleEl = document.querySelector(".detail-job-title");
+      if (titleEl) titleEl.textContent = offre.job || "";
+
+      const metaSpans = document.querySelectorAll(".detail-company-meta span");
+      if (metaSpans.length >= 2) {
+        metaSpans[0].textContent = `${offre.entreprise || ""} —`;
+        metaSpans[1].textContent = offre.city || "";
+      }
+
+      const tagsEl = document.querySelector(".detail-tags");
+      if (tagsEl) {
+        tagsEl.innerHTML = `
+          <span class="detail-tag primary-tag"></span>
+          ${offre.duration ? `<span class="detail-tag"></span>` : ""}
+          ${offre.sectorName ? `<span class="detail-tag"></span>` : ""}
+        `;
+        const tags = tagsEl.querySelectorAll(".detail-tag");
+        let idx = 0;
+        if (tags[idx]) tags[idx++].textContent = offre.typeContrat || "";
+        if (offre.duration && tags[idx]) tags[idx++].textContent = offre.duration;
+        if (offre.sectorName && tags[idx]) tags[idx++].textContent = offre.sectorName;
+      }
+
+      const likeCountEl = document.querySelector(".detail-cta-col .like-count");
+      if (likeCountEl) likeCountEl.textContent = offre.likes || 0;
+
+      const favBtn = document.querySelector(".detail-cta-col .offer-card-fav-btn");
+      if (favBtn) {
+        const isFav = Boolean(offre.isFavorite);
+        favBtn.classList.toggle("active", isFav);
+        const heart = favBtn.querySelector(".heart-icon");
+        if (heart && typeof HEART_SVG_FILLED !== "undefined") {
+          heart.innerHTML = isFav ? HEART_SVG_FILLED : HEART_SVG_OUTLINE;
+        }
+      }
+
+      const currentUser = typeof getLoggedUser === "function" ? await getLoggedUser() : null;
+      if (currentUser) {
+        const candName = document.getElementById("cand-name");
+        const candEmail = document.getElementById("cand-email");
+        if (candName) candName.value = `${currentUser.firstName || ""} ${currentUser.familyName || ""}`.trim();
+        if (candEmail) candEmail.value = currentUser.email || "";
+      }
+
+      const panels = document.querySelectorAll(".detail-body-grid .detail-panel");
+      if (panels[0]) {
+        panels[0].innerHTML = `
+          <h3 class="detail-panel-title">Description du poste</h3>
+          <p class="detail-panel-text" style="white-space: pre-line;"></p>
+        `;
+        panels[0].querySelector(".detail-panel-text").textContent = offre.description || "";
+      }
+
+      if (panels[1]) {
+        const keyValues = panels[1].querySelectorAll(".key-info-value");
+        if (keyValues[0]) keyValues[0].textContent = offre.typeContrat || "-";
+        if (keyValues[1]) keyValues[1].textContent = offre.sectorName || "-";
+        if (keyValues[2]) keyValues[2].textContent = offre.duration || "-";
+        if (keyValues[3]) keyValues[3].textContent = offre.rythme || (offre.idContrat === 2 ? "Temps plein" : "-");
+        if (keyValues[4]) keyValues[4].textContent = offre.remuneration || "Non précisée";
+        if (keyValues[5]) keyValues[5].textContent = offre.city || "-";
+
+        const keyLabels = panels[1].querySelectorAll(".key-info-label");
+        if (keyLabels[1]) keyLabels[1].textContent = "Secteur";
+
+        const companyBtn = panels[1].querySelector("a.btn-outline");
+        if (companyBtn) {
+          companyBtn.href = `offres.html?company=${encodeURIComponent(offre.entreprise || "")}`;
+          companyBtn.textContent = `Voir les offres de ${offre.entreprise || "l'entreprise"} →`;
+        }
+      }
+
+      const modalTitle = document.querySelector("#apply-modal h2");
+      if (modalTitle) modalTitle.textContent = `Postuler chez ${offre.entreprise || ""}`;
+      const modalSub = document.querySelector("#apply-modal p");
+      if (modalSub) modalSub.textContent = `${offre.job || ""} — ${offre.typeContrat || ""} • ${offre.city || ""}`;
+    }
+
+    document.addEventListener("DOMContentLoaded", loadOfferDetail);
+  </script>
+</body>
+</html>

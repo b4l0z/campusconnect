@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Créer un compte — CampusConnect</title>
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body>
+
+    <header class="navbar-main">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-badge">CC</div>
+        <span class="brand-title">CampusConnect</span>
+      </a>
+
+      <a href="index.html" class="btn btn-navy-secondary"> ← Retour à l'accueil </a>
+    </header>
+
+    <main class="auth-wrapper">
+      <section class="login-split-card register-split-card">
+
+        <div class="login-hero-side" id="register-hero-side">
+          <div class="login-hero-badge" id="register-hero-badge">
+            <span>●</span>
+            <span>Inscription Gratuite • 2 min</span>
+          </div>
+
+          <div>
+            <h1 class="login-hero-title" id="register-hero-title">Rejoignez CampusConnect</h1>
+            <p class="login-hero-desc" id="register-hero-desc">Créez votre profil étudiant pour postuler en un clic aux offres de stage et d'alternance autour de votre ville.</p>
+          </div>
+
+          <div class="login-perks-list" id="register-perks-student">
+            <div class="login-perk-item">
+              <div class="login-perk-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+              </div>
+              <div class="login-perk-text">
+                <strong>Recherche par ville &amp; rayon</strong>
+                <span>Filtrez parmi 64 secteurs d'activité dans votre zone</span>
+              </div>
+            </div>
+
+            <div class="login-perk-item">
+              <div class="login-perk-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" /></svg>
+              </div>
+              <div class="login-perk-text">
+                <strong>Favoris &amp; Candidature rapide</strong>
+                <span>Sauvegardez vos offres et envoyez CV &amp; LM directement</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="login-form-side register-form-side">
+          <div class="login-form-header">
+            <h2 class="login-form-title">Créer un compte</h2>
+            <p class="login-form-subtitle">Choisissez votre profil pour afficher les champs correspondants</p>
+          </div>
+
+          <div class="role-selector">
+            <button type="button" id="btn-role-student" class="role-btn active" onclick="switchRegisterForm('student')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                <path d="M6 12v5c3 3 9 3 12 0v-5" />
+              </svg>
+              <span>Je suis Étudiant</span>
+            </button>
+            <button type="button" id="btn-role-recruiter" class="role-btn" onclick="switchRegisterForm('recruiter')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+              </svg>
+              <span>Je suis Recruteur</span>
+            </button>
+          </div>
+
+          <form id="form-student" class="role-form-section">
+            <div class="form-row-2">
+              <div class="form-field">
+                <label class="form-label" for="stu-family-name">Nom</label>
+                <div class="login-input-wrapper">
+                  <span class="login-input-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                      <circle cx="12" cy="7" r="4" />
+                    </svg>
+                  </span>
+                  <input type="text" id="stu-family-name" placeholder="Dupont" required />
+                </div>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="stu-first-name">Prénom</label>
+                <div class="login-input-wrapper">
+                  <span class="login-input-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                      <circle cx="12" cy="7" r="4" />
+                    </svg>
+                  </span>
+                  <input type="text" id="stu-first-name" placeholder="Arthur" required />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-field">
+                <label class="form-label" for="stu-email">Email étudiant</label>
+                <div class="login-input-wrapper">
+                  <span class="login-input-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                      <polyline points="22,6 12,13 2,6" />
+                    </svg>
+                  </span>
+                  <input type="email" id="stu-email" placeholder="arthur.dupont@ecole.fr" required />
+                </div>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="stu-portfolio">Lien portfolio</label>
+                <div class="login-input-wrapper">
+                  <span class="login-input-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                      <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                    </svg>
+                  </span>
+                  <input type="url" id="stu-portfolio" placeholder="https://github.com/arthur-dupont" />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-field">
+                <label class="form-label" for="stu-school">École / Université</label>
+                <div class="login-input-wrapper">
+                  <span class="login-input-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                      <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                    </svg>
+                  </span>
+                  <input type="text" id="stu-school" placeholder="EPSI Lille / IUT de Lens" required />
+                </div>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="stu-level">Niveau d'études actuel</label>
+                <div class="input-box select-box">
+                  <select id="stu-level">
+                    <option value="stu1">Bac +1 / Bac +2 (BTS, BUT, B1/B2)</option>
+                    <option value="stu2" selected>Bac +3 (Licence, Bachelor B3)</option>
+                    <option value="stu3">Bac +4 / Bac +5 (Master, Ingénieur)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-field">
+                <label class="form-label" for="stu-sector">Secteur d'activité recherché</label>
+                <div class="input-box select-box">
+                  <select id="stu-sector" data-sectors="true" data-default="Informatique, logiciels et services numériques (ESN)"></select>
+                </div>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="stu-city">Ville de résidence / Mobilité</label>
+                <div class="login-input-wrapper">
+                  <span class="login-input-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                  </span>
+                  <input type="text" id="stu-city" placeholder="Liévin, 59" required />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-field">
+                <label class="form-label" for="stu-pass">Mot de passe</label>
+                <div class="login-input-wrapper">
+                  <span class="login-input-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                    </svg>
+                  </span>
+                  <input type="password" id="stu-pass" placeholder="••••••••••••" required />
+                </div>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="stu-pass2">Confirmer le mot de passe</label>
+                <div class="login-input-wrapper">
+                  <span class="login-input-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                    </svg>
+                  </span>
+                  <input type="password" id="stu-pass2" placeholder="••••••••••••" required />
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; margin-top: 4px">Créer mon compte étudiant →</button>
+          </form>
+
+          <form id="form-recruiter" class="role-form-section" style="display: none">
+            <div class="form-row-2">
+              <div class="form-field">
+                <label class="form-label" for="rec-company">Nom de l'entreprise</label>
+                <div class="login-input-wrapper">
+                  <span class="login-input-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                      <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                    </svg>
+                  </span>
+                  <input type="text" id="rec-company" placeholder="Ex: Decathlon, OVHcloud..." required />
+                </div>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="rec-sector">Secteur d'activité</label>
+                <div class="input-box select-box">
+                  <select id="rec-sector" data-sectors="true" data-default="Commerce de détail"></select>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row-3">
+              <div class="form-field">
+                <label class="form-label" for="rec-family-name">Nom (référent RH)</label>
+                <div class="login-input-wrapper">
+                  <span class="login-input-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                      <circle cx="12" cy="7" r="4" />
+                    </svg>
+                  </span>
+                  <input type="text" id="rec-family-name" placeholder="Martin" required />
+                </div>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="rec-first-name">Prénom</label>
+                <div class="login-input-wrapper">
+                  <span class="login-input-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                      <circle cx="12" cy="7" r="4" />
+                    </svg>
+                  </span>
+                  <input type="text" id="rec-first-name" placeholder="Sophie" required />
+                </div>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="rec-role">Fonction</label>
+                <div class="login-input-wrapper">
+                  <span class="login-input-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                      <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
+                    </svg>
+                  </span>
+                  <input type="text" id="rec-role" placeholder="Chargée RH" required />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-field">
+                <label class="form-label" for="rec-email">Email professionnel</label>
+                <div class="login-input-wrapper">
+                  <span class="login-input-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                      <polyline points="22,6 12,13 2,6" />
+                    </svg>
+                  </span>
+                  <input type="email" id="rec-email" placeholder="recruteur@decathlon.fr" required />
+                </div>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="rec-phone">Téléphone direct</label>
+                <div class="login-input-wrapper">
+                  <span class="login-input-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
+                  </span>
+                  <input type="tel" id="rec-phone" placeholder="03 20 12 34 56" required />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-field">
+                <label class="form-label" for="rec-city">Ville / Siège principal</label>
+                <div class="login-input-wrapper">
+                  <span class="login-input-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                  </span>
+                  <input type="text" id="rec-city" placeholder="Liévin, 59" required />
+                </div>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="rec-web">Site web de l'entreprise</label>
+                <div class="login-input-wrapper">
+                  <span class="login-input-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10" />
+                      <line x1="2" y1="12" x2="22" y2="12" />
+                      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                    </svg>
+                  </span>
+                  <input type="url" id="rec-web" placeholder="https://recrutement.decathlon.fr" />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-field">
+                <label class="form-label" for="rec-pass">Mot de passe</label>
+                <div class="login-input-wrapper">
+                  <span class="login-input-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                    </svg>
+                  </span>
+                  <input type="password" id="rec-pass" placeholder="••••••••••••" required />
+                </div>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="rec-pass2">Confirmer le mot de passe</label>
+                <div class="login-input-wrapper">
+                  <span class="login-input-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                    </svg>
+                  </span>
+                  <input type="password" id="rec-pass2" placeholder="••••••••••••" required />
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-emerald btn-lg" style="width: 100%; margin-top: 4px">Créer mon compte recruteur →</button>
+          </form>
+
+          <div class="auth-footer-row" style="justify-content: center">
+            <span>Vous avez déjà un compte ?</span>
+            <a href="connexion.html" style="color: var(--ui-primary-blue); font-weight: 700">Se connecter</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="assets/js/app.js"></script>
+    <script>
+      function switchRegisterForm(role) {
+        const btnStudent = document.getElementById("btn-role-student");
+        const btnRecruiter = document.getElementById("btn-role-recruiter");
+        const formStudent = document.getElementById("form-student");
+        const formRecruiter = document.getElementById("form-recruiter");
+        const heroSide = document.getElementById("register-hero-side");
+        const heroDesc = document.getElementById("register-hero-desc");
+
+        if (role === "student") {
+          btnStudent.className = "role-btn active";
+          btnRecruiter.className = "role-btn";
+          formStudent.style.display = "flex";
+          formRecruiter.style.display = "none";
+          heroSide.classList.remove("emerald-theme");
+          heroDesc.textContent = "Créez votre profil étudiant pour postuler en un clic aux offres de stage et d'alternance autour de votre ville.";
+        } else {
+          btnStudent.className = "role-btn";
+          btnRecruiter.className = "role-btn active recruiter-role";
+          formStudent.style.display = "none";
+          formRecruiter.style.display = "flex";
+          heroSide.classList.add("emerald-theme");
+          heroDesc.textContent = "Créez votre compte partenaire entreprise pour publier vos offres et recruter vos futurs stagiaires et alternants.";
+        }
+      }
+
+      document.getElementById("form-student").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const pass = document.getElementById("stu-pass").value;
+        const pass2 = document.getElementById("stu-pass2").value;
+        if (pass !== pass2) {
+          showPopupModal({
+            title: "Mots de passe différents",
+            message: "Les deux mots de passe saisis ne correspondent pas.",
+            type: "error",
+          });
+          return;
+        }
+
+        const familyName = document.getElementById("stu-family-name").value.trim();
+        const firstName = document.getElementById("stu-first-name").value.trim();
+        const stuCityEl = document.getElementById("stu-city");
+        const newUser = {
+          role: "student",
+          familyName,
+          firstName,
+          email: document.getElementById("stu-email").value.trim(),
+          school: document.getElementById("stu-school").value.trim(),
+          level: document.getElementById("stu-level").value,
+          sector: document.getElementById("stu-sector").value,
+          city: stuCityEl.value.trim(),
+          cityInsee: stuCityEl.dataset.insee || null,
+          cityLat: stuCityEl.dataset.lat ? parseFloat(stuCityEl.dataset.lat) : null,
+          cityLon: stuCityEl.dataset.lon ? parseFloat(stuCityEl.dataset.lon) : null,
+          portfolio: document.getElementById("stu-portfolio").value.trim(),
+          password: pass,
+        };
+        const result = await createDbUser(newUser);
+        if (result.ok) {
+          showPopupModal({
+            title: "Compte étudiant créé",
+            message: "Votre inscription est validée ! Vous pouvez maintenant vous connecter.",
+            type: "success",
+            buttonText: "Se connecter",
+            onConfirm: () => {
+              window.location.href = "connexion.html";
+            },
+          });
+        }
+      });
+
+      document.getElementById("form-recruiter").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const pass = document.getElementById("rec-pass").value;
+        const pass2 = document.getElementById("rec-pass2").value;
+        if (pass !== pass2) {
+          showPopupModal({
+            title: "Mots de passe différents",
+            message: "Les deux mots de passe saisis ne correspondent pas.",
+            type: "error",
+          });
+          return;
+        }
+
+        const familyName = document.getElementById("rec-family-name").value.trim();
+        const firstName = document.getElementById("rec-first-name").value.trim();
+        const recCityEl = document.getElementById("rec-city");
+        const newUser = {
+          role: "recruiter",
+          company: document.getElementById("rec-company").value.trim(),
+          sector: document.getElementById("rec-sector").value,
+          familyName,
+          firstName,
+          jobTitle: document.getElementById("rec-role").value.trim(),
+          email: document.getElementById("rec-email").value.trim(),
+          phone: document.getElementById("rec-phone").value.trim(),
+          city: recCityEl.value.trim(),
+          cityInsee: recCityEl.dataset.insee || null,
+          cityLat: recCityEl.dataset.lat ? parseFloat(recCityEl.dataset.lat) : null,
+          cityLon: recCityEl.dataset.lon ? parseFloat(recCityEl.dataset.lon) : null,
+          website: document.getElementById("rec-web").value.trim(),
+          password: pass,
+        };
+        const result = await createDbUser(newUser);
+        if (result.ok) {
+          showPopupModal({
+            title: "Compte recruteur créé",
+            message: "Votre compte entreprise est prêt ! Vous pouvez maintenant vous connecter.",
+            type: "success",
+            buttonText: "Se connecter",
+            onConfirm: () => {
+              window.location.href = "connexion.html";
+            },
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

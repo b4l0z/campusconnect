@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Créer une annonce — CampusConnect</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <script src="assets/js/app.js"></script>
+  <script>requireAuth();</script>
+
+  <header class="navbar-main">
+    <a href="index.html" class="brand-logo">
+      <div class="brand-badge">CC</div>
+      <span class="brand-title">CampusConnect</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="index.html" class="nav-link">Accueil</a>
+      <a href="offres.html" class="nav-link">Offres disponibles</a>
+      <a href="recruteur-offres.html" class="nav-link active">Offres publiées</a>
+    </nav>
+
+    <div class="nav-actions" id="header-auth-actions">
+      <a href="profil.html" class="btn btn-navy-secondary btn-sm">Mon profil</a>
+      <button type="button" class="btn btn-danger btn-sm" onclick="logoutUser()">Déconnexion</button>
+    </div>
+  </header>
+
+  <main class="page-shell-top">
+    <header class="page-header">
+      <h1 class="page-title">Créer une annonce</h1>
+      <p class="page-subtitle">Publiez une nouvelle offre de stage ou d'alternance pour les étudiants</p>
+    </header>
+
+    <form class="create-form-card" action="recruteur-offres.html">
+
+      <div class="create-col-left">
+        <div class="form-field">
+          <label class="form-label">Type de contrat</label>
+          <div class="contract-toggle-group">
+            <button
+              type="button"
+              id="btn-type-alt"
+              class="contract-toggle-btn active"
+              onclick="selectOfferContract(1)"
+            >
+              Alternance
+            </button>
+            <button
+              type="button"
+              id="btn-type-stage"
+              class="contract-toggle-btn"
+              onclick="selectOfferContract(2)"
+            >
+              Stage
+            </button>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="offer-duration">Durée du contrat</label>
+          <div class="input-box">
+            <input type="text" id="offer-duration" value="12 à 24 mois" required />
+          </div>
+        </div>
+
+        <div class="form-field" id="rythme-field">
+          <label class="form-label" for="offer-rythme">Rythme (alternance)</label>
+          <div class="input-box">
+            <input type="text" id="offer-rythme" value="3 sem. entreprise / 1 sem. école" placeholder="Ex: 3 sem. / 1 sem." />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="offer-remuneration">Rémunération</label>
+          <div class="input-box">
+            <input type="text" id="offer-remuneration" value="Barème légal (% du SMIC)" placeholder="Ex: Barème légal, 650 €/mois" />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="offer-start">Date de début</label>
+          <div class="input-box">
+            <input type="text" id="offer-start" value="Septembre 2026" required />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="offer-website">Nom de domaine du site (favicon)</label>
+          <div class="input-box">
+            <input type="text" id="offer-website" placeholder="Ex: decathlon.fr, ovhcloud.com" />
+          </div>
+        </div>
+      </div>
+
+      <div class="create-col-right">
+        <div class="form-row-2">
+          <div class="form-field">
+            <label class="form-label" for="offer-title">Intitulé du poste</label>
+            <div class="input-box">
+              <input type="text" id="offer-title" placeholder="Ex: Développeur Web Fullstack (H/F)" required />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="offer-company">Entreprise</label>
+            <div class="input-box">
+              <input type="text" id="offer-company" value="Decathlon" required />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-field">
+            <label class="form-label" for="offer-city">Localisation (ville, département)</label>
+            <div class="input-box">
+              <input type="text" id="offer-city" value="Liévin, 59" data-insee="62510" data-lat="50.4222" data-lon="2.7778" required />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="offer-domain">Secteur d'activité</label>
+            <div class="input-box select-box">
+              <select id="offer-domain" data-sectors="true" data-default="Informatique, logiciels et services numériques (ESN)"></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="offer-desc">Description du poste &amp; missions principales</label>
+          <textarea
+            id="offer-desc"
+            class="textarea-box"
+            style="height: 105px;"
+            placeholder="Décrivez le contexte de l'équipe, les missions confiées à l'étudiant(e) en stage ou alternance..."
+            required
+          ></textarea>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="offer-profile">Profil recherché &amp; compétences</label>
+          <textarea
+            id="offer-profile"
+            class="textarea-box"
+            style="height: 85px;"
+            placeholder="Indiquez les compétences techniques souhaitées, les qualités relationnelles..."
+            required
+          ></textarea>
+        </div>
+
+        <div class="create-actions-row">
+          <a href="recruteur-offres.html" class="btn btn-outline btn-lg">Annuler</a>
+          <button type="submit" class="btn btn-emerald btn-lg">Publier l'annonce</button>
+        </div>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    const editOfferId = new URLSearchParams(window.location.search).get("edit");
+
+    function selectOfferContract(typeId) {
+      const btnAlt = document.getElementById("btn-type-alt");
+      const btnStage = document.getElementById("btn-type-stage");
+      const rythmeField = document.getElementById("rythme-field");
+      if (typeId === 1) {
+        btnAlt.classList.add("active");
+        btnStage.classList.remove("active");
+        if (rythmeField) rythmeField.style.display = "flex";
+      } else {
+        btnStage.classList.add("active");
+        btnAlt.classList.remove("active");
+        if (rythmeField) rythmeField.style.display = "none";
+      }
+    }
+
+    async function initEditMode() {
+      if (!editOfferId) return;
+      document.querySelector(".page-title").textContent = "Modifier l'annonce";
+      document.querySelector(".page-subtitle").textContent = "Mettez à jour les informations de votre offre";
+      document.querySelector(".create-actions-row button[type='submit']").textContent = "Enregistrer les modifications";
+
+      try {
+        const res = await fetch(`/api/offres/${encodeURIComponent(editOfferId)}`);
+        if (!res.ok) {
+          showPopupModal({
+            title: "Offre introuvable",
+            message: "Impossible de charger cette annonce pour modification.",
+            type: "error",
+            onConfirm: () => {
+              window.location.href = "recruteur-offres.html";
+            }
+          });
+          return;
+        }
+        const o = await res.json();
+        selectOfferContract(o.idContrat === 2 ? 2 : 1);
+        document.getElementById("offer-title").value = o.job || "";
+        document.getElementById("offer-company").value = o.entreprise || "";
+        const cityEl = document.getElementById("offer-city");
+        cityEl.value = o.city || "";
+        if (o.cityInsee) cityEl.dataset.insee = o.cityInsee;
+        if (o.cityLat) cityEl.dataset.lat = String(o.cityLat);
+        if (o.cityLon) cityEl.dataset.lon = String(o.cityLon);
+        document.getElementById("offer-duration").value = o.duration || "";
+        document.getElementById("offer-remuneration").value = o.remuneration || "";
+        document.getElementById("offer-rythme").value = o.rythme || "";
+        document.getElementById("offer-website").value = o.website || "";
+
+        await populateSectorSelects();
+        syncCustomSelect(document.getElementById("offer-domain"), String(o.idSector || ""));
+
+        const fullDesc = o.description || "";
+        const parts = fullDesc.split("\n\nProfil recherché :\n");
+        let mainPart = parts[0] || "";
+        if (mainPart.startsWith("Début : ")) {
+          const firstBreak = mainPart.indexOf("\n\n");
+          if (firstBreak !== -1) {
+            document.getElementById("offer-start").value = mainPart.slice(8, firstBreak).trim();
+            mainPart = mainPart.slice(firstBreak + 2);
+          }
+        }
+        document.getElementById("offer-desc").value = mainPart;
+        document.getElementById("offer-profile").value = parts[1] || "";
+      } catch (err) {
+        showPopupModal({
+          title: "Erreur réseau",
+          message: "Impossible de charger l'annonce.",
+          type: "error"
+        });
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", initEditMode);
+
+    document.querySelector(".create-form-card").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const isAlt = document.getElementById("btn-type-alt").classList.contains("active");
+      const idContrat = isAlt ? 1 : 2;
+      const duration = document.getElementById("offer-duration").value.trim();
+      const rythme = isAlt ? document.getElementById("offer-rythme").value.trim() : "Temps plein";
+      const remuneration = document.getElementById("offer-remuneration").value.trim();
+      const startDate = document.getElementById("offer-start").value.trim();
+      const website = document.getElementById("offer-website").value.trim();
+      const job = document.getElementById("offer-title").value.trim();
+      const company = document.getElementById("offer-company").value.trim();
+      const cityEl = document.getElementById("offer-city");
+      const city = cityEl.value.trim();
+      const cityInsee = cityEl.dataset.insee || null;
+      const cityLat = cityEl.dataset.lat ? parseFloat(cityEl.dataset.lat) : null;
+      const cityLon = cityEl.dataset.lon ? parseFloat(cityEl.dataset.lon) : null;
+      const idSector = document.getElementById("offer-domain").value;
+      const desc = document.getElementById("offer-desc").value.trim();
+      const profile = document.getElementById("offer-profile").value.trim();
+
+      const fullDescription = [
+        startDate ? `Début : ${startDate}` : "",
+        desc,
+        profile ? `Profil recherché :\n${profile}` : ""
+      ].filter(Boolean).join("\n\n");
+
+      const endpoint = editOfferId ? `/api/offres/${encodeURIComponent(editOfferId)}` : "/api/offres";
+      const method = editOfferId ? "PUT" : "POST";
+
+      try {
+        const response = await fetch(endpoint, {
+          method,
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            job,
+            description: fullDescription,
+            city,
+            cityInsee,
+            cityLat,
+            cityLon,
+            duration,
+            remuneration,
+            rythme,
+            idSector,
+            idContrat,
+            company,
+            website
+          })
+        });
+
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          showPopupModal({
+            title: editOfferId ? "Modification impossible" : "Publication impossible",
+            message: data.error || "Erreur lors de l'enregistrement de l'annonce.",
+            type: "error"
+          });
+          return;
+        }
+
+        window.location.href = "recruteur-offres.html";
+      } catch (err) {
+        showPopupModal({
+          title: "Erreur réseau",
+          message: "Impossible de contacter le serveur.",
+          type: "error"
+        });
+      }
+    });
+  </script>
+</body>
+</html>

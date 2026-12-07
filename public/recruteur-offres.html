@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offres publiées — CampusConnect</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <script src="assets/js/app.js"></script>
+  <script>requireAuth();</script>
+
+  <header class="navbar-main">
+    <a href="index.html" class="brand-logo">
+      <div class="brand-badge">CC</div>
+      <span class="brand-title">CampusConnect</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="index.html" class="nav-link">Accueil</a>
+      <a href="offres.html" class="nav-link">Offres disponibles</a>
+      <a href="recruteur-offres.html" class="nav-link active">Offres publiées</a>
+    </nav>
+
+    <div class="nav-actions" id="header-auth-actions">
+      <a href="profil.html" class="btn btn-navy-secondary btn-sm">Mon profil</a>
+      <button type="button" class="btn btn-danger btn-sm" onclick="logoutUser()">Déconnexion</button>
+    </div>
+  </header>
+
+  <main class="page-shell-top">
+    <header class="page-header">
+      <h1 class="page-title">Offres publiées</h1>
+      <p class="page-subtitle">Gérez les annonces publiées par votre entreprise (consultation, ajout, suppression)</p>
+    </header>
+
+    <section class="search-filter-bar">
+      <div class="input-box" style="flex: 2.2;">
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </span>
+        <input type="text" id="filter-search-input" placeholder="Rechercher parmi mes annonces..." />
+      </div>
+      <div class="input-box select-box" style="flex: 1;">
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        </span>
+        <select id="filter-contract-select" aria-label="Filtrer par type" onchange="filterStaticOfferCards()">
+          <option value="">Type : Tout</option>
+          <option value="Alternance">Alternance</option>
+          <option value="Stage">Stage</option>
+        </select>
+      </div>
+      <div class="input-box select-box" style="flex: 1;">
+        <span style="color: var(--ui-accent-emerald);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </span>
+        <select aria-label="Filtrer par statut">
+          <option value="">Statut : Publiées</option>
+          <option value="Brouillon">Brouillon</option>
+          <option value="Clôturée">Clôturée</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="offers-grid">
+      <article class="offer-card">
+        <div class="offer-card-cover">
+          <span class="offer-card-type-badge">Alternance</span>
+          <span class="offer-card-status-dot">● Publiée</span>
+          <div class="offer-card-logo">
+            <img src="https://www.google.com/s2/favicons?domain=decathlon.fr&sz=128" alt="Decathlon" />
+          </div>
+        </div>
+        <h3 class="offer-card-company">Decathlon</h3>
+        <p class="offer-card-role">Développeur Web</p>
+        <p class="offer-card-city">Liévin, 59</p>
+        <div class="offer-card-actions-group">
+          <a href="detail-offre.html" class="btn btn-primary-light offer-card-action">Consulter l'offre</a>
+          <button type="button" class="btn btn-danger offer-card-action" onclick="openDeleteModal(this)">Supprimer</button>
+        </div>
+      </article>
+
+      <article class="offer-card">
+        <div class="offer-card-cover">
+          <span class="offer-card-type-badge">Alternance</span>
+          <span class="offer-card-status-dot">● Publiée</span>
+          <div class="offer-card-logo">
+            <img src="https://www.google.com/s2/favicons?domain=decathlon.fr&sz=128" alt="Decathlon" />
+          </div>
+        </div>
+        <h3 class="offer-card-company">Decathlon</h3>
+        <p class="offer-card-role">Développeur Front</p>
+        <p class="offer-card-city">Liévin, 59</p>
+        <div class="offer-card-actions-group">
+          <a href="detail-offre.html" class="btn btn-primary-light offer-card-action">Consulter l'offre</a>
+          <button type="button" class="btn btn-danger offer-card-action" onclick="openDeleteModal(this)">Supprimer</button>
+        </div>
+      </article>
+
+      <article class="offer-card">
+        <div class="offer-card-cover">
+          <span class="offer-card-type-badge">Alternance</span>
+          <span class="offer-card-status-dot">● Publiée</span>
+          <div class="offer-card-logo">
+            <img src="https://www.google.com/s2/favicons?domain=decathlon.fr&sz=128" alt="Decathlon" />
+          </div>
+        </div>
+        <h3 class="offer-card-company">Decathlon</h3>
+        <p class="offer-card-role">Product Owner Jr</p>
+        <p class="offer-card-city">Liévin, 59</p>
+        <div class="offer-card-actions-group">
+          <a href="detail-offre.html" class="btn btn-primary-light offer-card-action">Consulter l'offre</a>
+          <button type="button" class="btn btn-danger offer-card-action" onclick="openDeleteModal(this)">Supprimer</button>
+        </div>
+      </article>
+
+      <article class="offer-card">
+        <div class="offer-card-cover">
+          <span class="offer-card-type-badge">Stage</span>
+          <span class="offer-card-status-dot">● Publiée</span>
+          <div class="offer-card-logo">
+            <img src="https://www.google.com/s2/favicons?domain=decathlon.fr&sz=128" alt="Decathlon" />
+          </div>
+        </div>
+        <h3 class="offer-card-company">Decathlon</h3>
+        <p class="offer-card-role">Technicien Réseau</p>
+        <p class="offer-card-city">Liévin, 59</p>
+        <div class="offer-card-actions-group">
+          <a href="detail-offre.html" class="btn btn-primary-light offer-card-action">Consulter l'offre</a>
+          <button type="button" class="btn btn-danger offer-card-action" onclick="openDeleteModal(this)">Supprimer</button>
+        </div>
+      </article>
+
+      <a href="creer-annonce.html" class="offer-card-add">
+        <div class="offer-card-add-circle">+</div>
+        <span class="offer-card-add-text">Publier une offre</span>
+      </a>
+    </section>
+  </main>
+
+  <div class="modal-overlay" id="delete-confirm-modal" onclick="if(event.target === this) closeDeleteModal()">
+    <div class="modal-card modal-confirm">
+      <button type="button" class="modal-close-btn" onclick="closeDeleteModal()">✕</button>
+
+      <div class="modal-danger-icon">!</div>
+
+      <div>
+        <h2 style="font-size: 22px; font-weight: 800; color: var(--ui-text-dark); margin-bottom: 8px;">
+          Supprimer cette annonce ?
+        </h2>
+        <p style="font-size: 14px; color: var(--ui-text-muted); line-height: 1.5;">
+          Vous êtes sur le point de supprimer l'offre <strong id="delete-offer-name" style="color: var(--ui-text-dark);">Développeur Web</strong>. Cette action est irréversible.
+        </p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%; margin-top: 6px;">
+        <button type="button" class="btn btn-outline" onclick="closeDeleteModal()">
+          Annuler
+        </button>
+        <button type="button" class="btn btn-danger-solid" onclick="confirmDeleteOffer()">
+          Oui, supprimer
+        </button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

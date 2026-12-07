@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Connexion — CampusConnect</title>
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body>
+
+    <header class="navbar-main">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-badge">CC</div>
+        <span class="brand-title">CampusConnect</span>
+      </a>
+
+      <a href="index.html" class="btn btn-navy-secondary"> ← Retour à l'accueil </a>
+    </header>
+
+    <main class="auth-wrapper">
+      <section class="login-split-card">
+
+        <div class="login-hero-side">
+          <div class="login-hero-badge">
+            <span>●</span>
+            <span>Plateforme Stages &amp; Alternances</span>
+          </div>
+
+          <div>
+            <h1 class="login-hero-title">Accédez à votre espace CampusConnect</h1>
+            <p class="login-hero-desc">Retrouvez les offres vérifiées des entreprises partenaires de votre région, gérez vos favoris ou publiez vos opportunités de recrutement.</p>
+          </div>
+
+          <div class="login-perks-list">
+            <div class="login-perk-item">
+              <div class="login-perk-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                  <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                </svg>
+              </div>
+              <div class="login-perk-text">
+                <strong>Espace Étudiant</strong>
+                <span>6 661 offres filtrables par ville, rayon et secteur</span>
+              </div>
+            </div>
+
+            <div class="login-perk-item">
+              <div class="login-perk-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                </svg>
+              </div>
+              <div class="login-perk-text">
+                <strong>Espace Recruteur</strong>
+                <span>Diffusion directe auprès des écoles et étudiants</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form class="login-form-side" id="login-form">
+          <div class="login-form-header">
+            <h2 class="login-form-title" style="display: flex; align-items: center; gap: 8px">
+              <span>Bon retour</span>
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--ui-primary-blue)">
+                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+                <polyline points="10 17 15 12 10 7" />
+                <line x1="15" y1="12" x2="3" y2="12" />
+              </svg>
+            </h2>
+            <p class="login-form-subtitle">Saisissez vos identifiants pour vous connecter</p>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="login-email">Adresse email</label>
+            <div class="login-input-wrapper">
+              <span class="login-input-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                  <polyline points="22,6 12,13 2,6" />
+                </svg>
+              </span>
+              <input type="email" id="login-email" name="email" placeholder="prenom.nom@ecole.fr" required />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <div style="display: flex; align-items: center; justify-content: space-between">
+              <label class="form-label" for="login-password">Mot de passe</label>
+              <a href="#" class="forgot-link" style="font-size: 12px" onclick="event.preventDefault(); document.getElementById('forgot-password-modal').classList.add('open');">Mot de passe oublié ?</a>
+            </div>
+            <div class="login-input-wrapper">
+              <span class="login-input-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+              </span>
+              <input type="password" id="login-password" name="password" placeholder="••••••••••••" required />
+              <button
+                type="button"
+                class="pwd-toggle-btn"
+                onclick="
+                  const p = document.getElementById('login-password');
+                  p.type = p.type === 'password' ? 'text' : 'password';
+                  this.textContent = p.type === 'password' ? 'Afficher' : 'Masquer';
+                "
+              >
+                Afficher
+              </button>
+            </div>
+          </div>
+
+          <div class="auth-options-row">
+            <label class="checkbox-label">
+              <input type="checkbox" checked />
+              <span>Rester connecté sur cet appareil</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg" style="width: 100%">Se connecter →</button>
+
+          <div class="login-divider">Nouveau sur CampusConnect ?</div>
+
+          <a href="inscription.html" class="btn btn-outline" style="width: 100%"> Créer un compte étudiant ou recruteur </a>
+        </form>
+      </section>
+    </main>
+
+    <div class="modal-overlay" id="forgot-password-modal" onclick="if (event.target === this) this.classList.remove('open')">
+      <div class="modal-card modal-confirm">
+        <button type="button" class="modal-close-btn" onclick="document.getElementById('forgot-password-modal').classList.remove('open')">✕</button>
+        <div class="modal-status-icon info">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+        </div>
+        <div>
+          <h2 style="font-size: 20px; font-weight: 800; color: var(--ui-text-dark); margin-bottom: 6px">Mot de passe oublié ?</h2>
+          <p style="font-size: 13.5px; color: var(--ui-text-muted); line-height: 1.5">
+            Saisissez votre adresse email pour demander une réinitialisation de votre mot de passe.
+          </p>
+        </div>
+        <form id="forgot-password-form" style="width: 100%; display: flex; flex-direction: column; gap: 12px">
+          <div class="login-input-wrapper">
+            <span class="login-input-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+            </span>
+            <input type="email" id="forgot-email" placeholder="prenom.nom@ecole.fr" required />
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%">
+            <button type="button" class="btn btn-outline" onclick="document.getElementById('forgot-password-modal').classList.remove('open')">Annuler</button>
+            <button type="submit" class="btn btn-primary">Envoyer</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="assets/js/app.js"></script>
+    <script>
+      document.getElementById("forgot-password-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const email = document.getElementById("forgot-email").value.trim();
+        document.getElementById("forgot-password-modal").classList.remove("open");
+        showPopupModal({
+          title: "Demande prise en compte",
+          message: `Si un compte est associé à ${email}, contactez l'administrateur CampusConnect ou vérifiez votre messagerie pour réinitialiser votre accès.`,
+          type: "info",
+        });
+      });
+
+      document.getElementById("login-form").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const email = document.getElementById("login-email").value.trim().toLowerCase();
+        const password = document.getElementById("login-password").value;
+
+        try {
+          const response = await fetch("/api/loginUser", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ email, password }),
+          });
+
+          if (!response.ok) {
+            const err = await response.json().catch(() => ({}));
+            showPopupModal({
+              title: "Connexion refusée",
+              message: err.error || "Email ou mot de passe incorrect.",
+              type: "error",
+            });
+            return;
+          }
+
+          const user = await response.json().catch(() => ({}));
+          window.location.href = user.idRole === 2 ? "recruteur-offres.html" : "offres.html";
+        } catch (err) {
+          showPopupModal({
+            title: "Erreur réseau",
+            message: "Impossible de joindre le serveur.",
+            type: "error",
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

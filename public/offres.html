@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Offres disponibles — CampusConnect</title>
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body>
+    <script src="assets/js/app.js"></script>
+    <script>
+      requireAuth();
+    </script>
+
+    <header class="navbar-main">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-badge">CC</div>
+        <span class="brand-title">CampusConnect</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Accueil</a>
+        <a href="offres.html" class="nav-link active">Offres disponibles</a>
+        <a href="favoris.html" class="nav-link">Mes favoris</a>
+      </nav>
+
+      <div class="nav-actions" id="header-auth-actions">
+        <a href="profil.html" class="btn btn-navy-secondary btn-sm">Mon profil</a>
+        <button type="button" class="btn btn-danger btn-sm" onclick="logoutUser()">Déconnexion</button>
+      </div>
+    </header>
+
+    <main class="page-shell-top">
+      <header class="page-header">
+        <h1 class="page-title">Offres disponibles</h1>
+        <p class="page-subtitle"><span id="offerCount">0</span> offres disponibles dans votre zone</p>
+      </header>
+
+      <section class="search-filter-bar">
+        <div class="input-box" style="flex: 1.5">
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+          </span>
+          <input type="text" id="filter-search-input" placeholder="Rechercher un métier, une entreprise..." />
+        </div>
+
+        <div class="input-box select-box" style="flex: 1">
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+              <path d="M6 12v5c3 3 9 3 12 0v-5" />
+            </svg>
+          </span>
+          <select id="filter-contract-select" aria-label="Filtrer par contrat" onchange="filterStaticOfferCards()">
+            <option value="">Contrat : Tout</option>
+            <option value="Alternance">Alternance</option>
+            <option value="Stage">Stage</option>
+          </select>
+        </div>
+
+        <div class="city-radius-group">
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+          </span>
+          <input type="text" id="filter-city-input" class="city-input" placeholder="Ville (ex: Liévin, 59)" />
+          <div class="radius-divider"></div>
+          <div class="radius-slider-wrap">
+            <input type="range" id="filter-radius-range" min="0" max="100" step="5" value="30" aria-label="Rayon en kilomètres" />
+            <span class="radius-badge" id="filter-radius-badge">+30 km</span>
+          </div>
+        </div>
+
+        <div class="input-box select-box" style="flex: 1.4">
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+              <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+            </svg>
+          </span>
+          <select id="filter-domain-select" data-sectors="filter" aria-label="Filtrer par secteur d'activité"></select>
+        </div>
+
+        <button type="button" class="btn btn-primary" onclick="filterStaticOfferCards()">Filtrer</button>
+        <button type="button" class="btn btn-outline" onclick="resetStaticOfferCards()">Reset</button>
+      </section>
+
+      <section class="offers-grid"></section>
+    </main>
+  </body>
+</html>
