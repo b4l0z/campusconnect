@@ -9,8 +9,8 @@
 ## Stack technique
 
 - **Front-End** : HTML5, CSS3, JavaScript (Vanilla)
-- **Back-End** : Node.js, Express (`express-session`, `bcrypt`, `dotenv`)
-- **Base de données** : MariaDB / MySQL (`mysql2/promise`)
+- **Back-End** : Node.js, Express (`express-session`, `bcrypt`)
+- **Base de données** : MariaDB / MySQL (`mysql2`)
 - **APIs externes** :
   - [API Géo du gouvernement (`geo.api.gouv.fr`)](https://geo.api.gouv.fr/adresse) : autocomplétion des communes françaises, récupération du code INSEE et des coordonnées GPS pour le calcul de distance.
   - **Google Favicons API** : affichage automatique des logos d'entreprises à partir de leur nom de domaine.
